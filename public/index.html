@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIM Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">N</div>
+          <div>
+            <strong>NIM Chat</strong>
+            <span>NVIDIA API</span>
+          </div>
+        </div>
+
+        <button class="new-chat" id="newChatButton" type="button">새 채팅</button>
+
+        <div class="settings">
+          <label for="apiKey">API Key</label>
+          <div class="key-row">
+            <input id="apiKey" type="password" autocomplete="off" placeholder="nvapi-..." />
+            <button id="toggleKeyButton" type="button" title="키 보기">보기</button>
+          </div>
+
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="nvidia/nemotron-3-ultra-550b-a55b">Nemotron 3 Ultra</option>
+            <option value="nvidia/nemotron-3-super-120b-a12b">Nemotron 3 Super</option>
+            <option value="nvidia/nemotron-3-nano-30b-a3b">Nemotron 3 Nano</option>
+            <option value="nvidia/llama-3.1-nemotron-nano-8b-v1">Llama Nemotron Nano 8B</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="topbar">
+          <div>
+            <h1>NIM Chat</h1>
+            <p>API 키만 넣고 바로 대화하세요.</p>
+          </div>
+          <div class="status" id="status">준비됨</div>
+        </header>
+
+        <div class="messages" id="messages">
+          <div class="empty-state" id="emptyState">
+            <h2>무엇을 도와드릴까요?</h2>
+            <p>NVIDIA NIM API 키를 입력한 뒤 메시지를 보내세요.</p>
+          </div>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+          <button id="sendButton" type="submit" title="보내기">
+            <span>보내기</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
